@@ -1780,6 +1780,10 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 let routeLoadToken = 0;
 
+function historyRevisit() {
+  return Boolean(history.state && history.state.kudrya);
+}
+
 window.addEventListener("hashchange", () => {
   const hash = currentHash();
   if (lastHash && lastHash !== hash && scrollMemory[lastHash] == null) {
@@ -1788,17 +1792,22 @@ window.addEventListener("hashchange", () => {
   scrollFrozen = false;
   const from = lastHash || "";
   const cardMove = from.startsWith("#/project/") || hash.startsWith("#/project/");
+  // Back, forward, and the history commit after an iOS swipe already restored
+  // a stamped entry. Running the card fade on top of that blanks the page.
+  const revisit = historyRevisit();
   const token = ++routeLoadToken;
   ensureRouteData().then(() => {
     if (token !== routeLoadToken) return;
     const update = () => {
-      const revisit = Boolean(history.state && history.state.kudrya);
       stampHistory();
       fromHistory = revisit;
       render();
     };
-    if (cardMove) runCardTransition(update);
-    else update();
+    if (cardMove && !revisit) runCardTransition(update);
+    else {
+      if (cardMove) finishCardTransition();
+      update();
+    }
   }).catch(() => {
     if (token !== routeLoadToken) return;
     render();
@@ -1896,6 +1905,7 @@ function prefetchHomeData() {
 }
 
 let cardTransitionToken = 0;
+let activeCardTransition = null;
 
 function cardMotionTargets() {
   const footer = document.querySelector(".ftr");
@@ -1906,8 +1916,19 @@ function clearCardMotion() {
   cardMotionTargets().forEach((el) => el.classList.remove("card-leave", "card-enter"));
 }
 
+function finishCardTransition() {
+  cardTransitionToken += 1;
+  if (activeCardTransition && typeof activeCardTransition.skipTransition === "function") {
+    try { activeCardTransition.skipTransition(); } catch (e) {}
+  }
+  activeCardTransition = null;
+  clearCardMotion();
+  document.documentElement.classList.remove("card-vt");
+}
+
 function runCardTransition(update) {
   if (!motionOk()) {
+    finishCardTransition();
     update();
     return;
   }
@@ -1918,8 +1939,12 @@ function runCardTransition(update) {
     const transition = document.startViewTransition(() => {
       update();
     });
+    activeCardTransition = transition;
     const done = () => {
-      if (token === cardTransitionToken) root.classList.remove("card-vt");
+      if (token === cardTransitionToken) {
+        root.classList.remove("card-vt");
+        if (activeCardTransition === transition) activeCardTransition = null;
+      }
     };
     transition.finished.then(done).catch(done);
     transition.ready.catch(() => {});
