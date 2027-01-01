@@ -16,6 +16,7 @@ const FILTERS = [
   { id: "games", ru: "Видеоигры", en: "Video games" },
   { id: "rpg", ru: "НРИ", en: "Tabletop RPGs" },
   { id: "larp", ru: "LARP", en: "LARP" },
+  { id: "team", ru: "Командные игры", en: "Team games" },
   { id: "prototypes", ru: "Прототипы", en: "Prototypes" },
   { id: "awards", ru: "Достижения", en: "Achievements" },
 ];
@@ -69,8 +70,8 @@ const state = {
   copy: { ru: null, en: null },
   filter: "all",
   toastTimer: 0,
-  resumeRu: "files/resume-ru.pdf?v=9af290e0",
-  resumeEn: "files/resume-en.pdf?v=4b111d5f",
+  resumeRu: "files/resume-ru.pdf?v=c7cc09ba",
+  resumeEn: "files/resume-en.pdf?v=357472c2",
   enReady: false,
 };
 
@@ -231,6 +232,7 @@ function matchesFilter(project, filter) {
   if (filter === "games") return tags.includes("Видеоигра");
   if (filter === "rpg") return tags.includes("Настольная ролевая игра");
   if (filter === "larp") return tags.includes("LARP");
+  if (filter === "team") return tags.includes("Командная игра");
   if (filter === "prototypes") return isPrototype({ tags });
   if (filter === "awards") return tags.includes("Достижения");
   return true;
@@ -390,7 +392,9 @@ function renderGallery(project, items) {
     const title = displayText(localized(project).title);
     const shown = plainCaseText(caption) === plainCaseText(title) ? "" : caption;
     const captionHtml = shown ? `<span class="gallery-caption">${escapeHtml(shown)}</span>` : "";
-    return `<button type="button" class="gallery-item" data-lightbox="${escapeHtml(src)}" data-caption="${escapeHtml(shown)}">
+    const landscape = Number(item.width) > Number(item.height);
+    const wide = landscape ? " is-landscape" : "";
+    return `<button type="button" class="gallery-item${wide}" data-lightbox="${escapeHtml(src)}" data-caption="${escapeHtml(shown)}">
       <img src="${escapeHtml(src)}" alt="${escapeHtml(caption || title)}" loading="lazy">
       ${captionHtml}
     </button>`;
@@ -722,6 +726,14 @@ function missingPage() {
     <div class="cta"><a class="btn primary" href="#/projects" data-nav>${escapeHtml(t("ctaProjects"))}</a></div></div>`;
 }
 
+function decodeHashPart(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch (e) {
+    return null;
+  }
+}
+
 function currentRoute() {
   const hash = location.hash || "#/";
   if (hash === "#" || hash === "#/" || hash === "#/about" || hash === "#/contacts" || hash === "#/skills") {
@@ -735,7 +747,11 @@ function currentRoute() {
     const filter = FILTERS.some((item) => item.id === requested) ? requested : "all";
     return { name: "projects", hash, filter };
   }
-  if (hash.startsWith("#/project/")) return { name: "project", hash, slug: decodeURIComponent(hash.slice(10)) };
+  if (hash.startsWith("#/project/")) {
+    const slug = decodeHashPart(hash.slice(10));
+    if (slug == null) return { name: "projects", hash: "#/projects", filter: "all" };
+    return { name: "project", hash, slug };
+  }
   return { name: "missing", hash };
 }
 
@@ -1020,8 +1036,8 @@ function clearCoverNames() {
 }
 
 function coverSlug(fromHash, toHash) {
-  if (toHash && toHash.startsWith("#/project/")) return decodeURIComponent(toHash.slice(10));
-  if (fromHash && fromHash.startsWith("#/project/")) return decodeURIComponent(fromHash.slice(10));
+  if (toHash && toHash.startsWith("#/project/")) return decodeHashPart(toHash.slice(10)) || "";
+  if (fromHash && fromHash.startsWith("#/project/")) return decodeHashPart(fromHash.slice(10)) || "";
   return "";
 }
 

@@ -669,6 +669,8 @@ h2 { font-size: clamp(24px, 4vw, 34px); }
 
 .gallery:has(.gallery-item:only-child) { grid-template-columns: 1fr; }
 
+.gallery-item.is-landscape { grid-column: 1 / -1; }
+
 .gallery-item {
   appearance: none;
   border: 1px solid var(--line);
