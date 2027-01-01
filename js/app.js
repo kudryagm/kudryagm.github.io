@@ -70,8 +70,8 @@ const state = {
   copy: { ru: null, en: null },
   filter: "all",
   toastTimer: 0,
-  resumeRu: "files/resume-ru.pdf?v=c7cc09ba",
-  resumeEn: "files/resume-en.pdf?v=357472c2",
+  resumeRu: "files/resume-ru.pdf?v=bf38f4ec",
+  resumeEn: "files/resume-en.pdf?v=f0ad1e90",
   enReady: false,
 };
 
