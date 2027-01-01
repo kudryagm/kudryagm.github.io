@@ -69,8 +69,8 @@ const state = {
   copy: { ru: null, en: null },
   filter: "all",
   toastTimer: 0,
-  resumeRu: "files/resume-ru.pdf?v=a92310e0",
-  resumeEn: "files/resume-en.pdf?v=7a2a3922",
+  resumeRu: "files/resume-ru.pdf?v=9af290e0",
+  resumeEn: "files/resume-en.pdf?v=4b111d5f",
   enReady: false,
 };
 
@@ -389,8 +389,10 @@ function renderGallery(project, items) {
     const caption = mediaCaption(project, index, item);
     const title = displayText(localized(project).title);
     const shown = plainCaseText(caption) === plainCaseText(title) ? "" : caption;
+    const captionHtml = shown ? `<span class="gallery-caption">${escapeHtml(shown)}</span>` : "";
     return `<button type="button" class="gallery-item" data-lightbox="${escapeHtml(src)}" data-caption="${escapeHtml(shown)}">
       <img src="${escapeHtml(src)}" alt="${escapeHtml(caption || title)}" loading="lazy">
+      ${captionHtml}
     </button>`;
   }).join("");
   return `<div class="gallery">${buttons}</div>`;

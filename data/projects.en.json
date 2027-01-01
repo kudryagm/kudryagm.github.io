@@ -75,7 +75,13 @@
   "liga-fate-core-chrezvychaynye": {
     "title": "Fate Core league “The Extraordinary”",
     "short_description": "A superhero league with many GMs",
-    "body_markdown": "A superhero league on Fate Core: many GMs and adventures for one character."
+    "body_markdown": "A superhero league on Fate Core: many GMs and adventures for one character.\n\n- **System:** Fate Core, with superpowers inspired by Venture City\n- **Setting:** Pandora City, a superhero metropolis\n- **Format:** a league with several GMs at the Kotolich club\n- **Inspiration:** Invincible, The Boys, Marvel\n\n### About the league\n\nThe players are heroes of the “Extraordinary” corporation. League games are separate stories in one shared city: characters carry over between games, grow, and gain connections, reputation, and the consequences of their choices, while different GMs show different sides of Pandora City.\n\nI developed the league concept, a city with eight districts, the factions and their leaders, a player handout, and an outline of a GM handout. The league never launched: it did not happen because of low demand and the game masters' lack of time.\n\n{{media:0}}\n\n{{media:1}}\n\n{{media:2}}",
+    "mediaCaptions": [
+      "Player handout, page 1",
+      "Player handout, page 2",
+      "Player handout, page 3",
+      "Player handout"
+    ]
   },
   "vstuplenie-v-osnovnoy-sostav-rzhavogo-legiona": {
     "title": "Joining the main roster of the Rust Legion",
@@ -122,7 +128,7 @@
   "vanshot-tikhoe-utro-v-travoozere": {
     "title": "One-shot “A Quiet Morning in Grasslake”",
     "short_description": "Ran a game of Mouse Guard",
-    "body_markdown": "I ran a Mouse Guard one-shot: a patrol on the way home to Lockhaven stops in Grasslake.\n\n- **System:** Mouse Guard\n- **Setting:** Mouse Guard\n- **Genres:** adventure, fantasy, survival, drama\n- **Players:** 2–4, newcomers and experienced\n- **Place:** Kotolich club, Saint Petersburg\n- **Project:** [“Pandora Year in clubs”](https://vk.com/club226861439)\n\n### About the game\n\nThe mouse patrol has finished the job and is heading back to Lockhaven. Heat, sand, and wind wear them down as much as a predator would, a reminder of how dangerous the world is outside the settlements.\n\nOn the way the patrol notices Grasslake, a place to catch a breath and patch gear. Craftspeople, traders, and farmers live here: families walk the streets, and mischievous mouse kids run nearby. It is a rare chance not to hurry and to feel part of the mouse folk.\n\nSome in the patrol are bound by kinship, others by years of friendship. Those ties give them strength: the Guard exists for the ones waiting for them to come home. But even the quietest morning can start with alarm…"
+    "body_markdown": "I ran a Mouse Guard one-shot: a patrol on the way home to Lockhaven stops in Grasslake.\n\n- **System:** Mouse Guard\n- **Setting:** Mouse Guard\n- **Genres:** adventure, fantasy, survival, drama\n- **Players:** 2–4, newcomers and experienced\n- **Place:** Kotolich club, Saint Petersburg\n- **Project:** [“Pandora Year in clubs”](https://vk.com/club226861439)\n\n### About the game\n\nThe mouse patrol has finished the job and is heading back to Lockhaven. Heat, sand, and wind wear them down as much as a predator would, a reminder of how dangerous the world is outside the settlements.\n\nOn the way the patrol notices Grasslake, a place to catch a breath and patch gear. Craftspeople, traders, and farmers live here: families walk the streets, and mischievous mouse kids run nearby. It is a rare chance not to hurry and to feel part of the mouse folk.\n\nSome in the patrol are bound by kinship, others by years of friendship. Those ties give them strength: the Guard exists for the ones waiting for them to come home. But even the quietest morning can start with alarm…\n\n### What I prepared\n\nThe scenario moves from calm to alarm: first a sandstorm in the semi-desert, then rest in Grasslake, then a sudden attack by a snapping turtle. For each location I wrote checks, supplies, and NPCs with their own secrets, and at the end one of the mice swears the Mouse Guard oath."
   },
   "soft-rubezhi-xv-yanvar-2026": {
     "title": "Soft Frontiers XV January 2026",
@@ -135,12 +141,12 @@
   "komandnaya-igra-gonochnoe-ralli-klastera-avto": {
     "title": "Team game “AUTO cluster racing rally”",
     "short_description": "A rally-format game for 40 people",
-    "body_markdown": "A team game for 40 participants in a racing-rally format."
+    "body_markdown": "A team game for 40 participants in a racing-rally format: team roles, assembling a car, a quiz, and a race along a track.\n\n- **Format:** team roleplaying game and quiz\n- **Participants:** about 40 people, 6 teams of 7–8\n- **Duration:** 70–90 minutes\n- **Goal:** score the most points and finish in the top 3\n\n### How the game works\n\nAt the entrance everyone draws a team card and a role card, so usual groups get mixed up. A team has an owner, mechanics, pilots, and PR: mechanics assemble the car, pilots and PR answer blitz questions, and PR presents the team and the car.\n\nThe game has four rounds: gathering, assembling the car, preparing for the race, and the “Race Track” quiz, where correct answers move the team through checkpoints. Each team has three one-time abilities and a random-event wheel: “Boost”, “Crash”, “Overdrive”, “Pit Stop”, and “Dirty Play”. In the third round part of the team’s signature phrase is held by other teams, so teams have to negotiate a trade."
   },
   "kampeyn-krovavye-otbleski-luny": {
     "title": "Campaign “Bloody Glimmers of the Moon”",
     "short_description": "A campaign about vampires, secrets, and romance",
-    "body_markdown": "A Fate Core campaign about vampires, secrets, and romance."
+    "body_markdown": "A Fate Core campaign about vampires, secrets, and romance.\n\n- **System:** Fate Core / Fate Condensed\n- **Setting:** Frostmill, a small rainy town in Washington State, in the spirit of Twilight\n- **Genres:** mystery, drama, romance, investigation\n- **Characters:** pregens with backstories and optional aspects\n\n### About the game\n\nThe first school day after the holidays. A teacher puts the heroes into one group for the “Legends of Frostmill” project, and behind the school legends real secrets start to show: disappearances, vampires, werewolves, and a cult led by an ancient vampire.\n\nAmong the heroes are a newly turned young vampire, an experienced vampire mentor, and someone in whom the beast is waking up. For the supernatural side I added the “Blood Power” and “Beast” tracks: they show thirst and rage slowly taking over and give reasons for dramatic scenes."
   },
   "kontsept-dokument-igry-posledniy-karaul": {
     "title": "Concept document for “The Last Watch”",
@@ -150,9 +156,9 @@
   "vanshot-sokrovishche-smeyushchegosya-ostrova": {
     "title": "One-shot “Treasure of the Laughing Island”",
     "short_description": "One Piece on Fate Core with random characters",
-    "body_markdown": "A game in the One Piece world on Fate Core mechanics. Characters are created during play with a randomizer.\n\n{{media:0}}",
+    "body_markdown": "A game in the One Piece world on Fate Core mechanics. Characters are created during play with a randomizer.\n\n- **System:** Fate Core, with approaches instead of skills\n- **Setting:** the One Piece world, the Laughing Island\n- **Characters:** random, built from three aspects\n\n### About the game\n\nA pirate crew searches for the treasure of the Laughing Island — the Devil Fruit of Jiro Ha-Ha, which grants the power of echo laughter. Jiro’s laugh once made the whole island laugh; after he disappeared, the island only sighs.\n\nA character is built by rolling: a role on the ship with an unusual twist, a problem or quirk, and a dream. For the island I prepared more than twenty locations, from the Bay of Quiet Sighs to the Cave of Jiro’s Masks, random situations and trials, strange items, and sound design.\n\n{{media:0}}",
     "mediaCaptions": [
-      "One-shot “Treasure of the Laughing Island”"
+      "The game table with materials"
     ]
   },
   "nastroyka-balansa": {
@@ -173,8 +179,12 @@
   },
   "kampeyn-po-knige-pepla": {
     "title": "Campaign based on The Book of Ash",
-    "short_description": "A Fate Core campaign",
-    "body_markdown": "A campaign based on The Book of Ash, on the Fate Core system."
+    "short_description": "An online Fate Core campaign about the Forgotten Gods",
+    "body_markdown": "An online campaign based on The Book of Ash, on Fate Core, which I wrote and ran as the GM. It started with a session zero and a one-shot, then grew into a campaign.\n\n- **System:** Fate Core\n- **Setting:** the dark fantasy of The Book of Ash — the Unified Kingdom after the war, where the Forgotten Gods rise from the ashes\n- **Genres:** dark fantasy, mystery, investigation\n- **Format:** online, Discord calls and an interactive online board\n- **Players:** 5\n- **Start:** a session zero, then a one-shot that grew into a campaign\n\n### About the game\n\nIn the Valley of Gloom the nights are darker than usual: at sunset Darkness fills the valley and twists anyone who failed to find shelter. Five heroes arrive here by different roads: Ieshua, an orphan seer led by the voice of dead gods; Raen Vargas, a vessel of the dead gods; Leubold Kastner and his loyal Garad, sent to destroy forbidden archives; and Harvey Dentovich, who hunts for secret knowledge himself. Ideological opponents have to join forces against a common threat.\n\nA cult of the Forgotten Gods is growing beneath the village, the village elder secretly serves as their prophet, and a detachment of the Ash is already camped nearby. The main antagonist of the first story, the Memory Devourer, appears now as a harmless villager with no home of his own, now as a monster, and can possess people.\n\n### What I did\n\n- Ran a session zero: introduced the setting, collected the players’ wishes, and helped create the characters.\n- Set up the interactive board: adjusted the character sheets, added fate tokens, and gave each hero an archive of personal notes.\n- Wrote the one-shot and its sequel, “The Road to Bogenshafen”, where the heroes have dreams inspired by the Forgotten Gods.\n- Prepared visuals and sound: portraits, locations, and a map of the Unified Kingdom, where the players matched the prophecies they found to places.\n- Collected feedback after each game and reworked the next one.\n\nThe first story arc ended when the heroes met an Apostle of the Forgotten Gods and were initiated as Warriors of the Ash.\n\n{{media:0}}\n\n{{media:1}}",
+    "mediaCaptions": [
+      "The campaign’s game board",
+      "Map of the Unified Kingdom"
+    ]
   },
   "core-loop-6-igr": {
     "title": "Core loop of 6 games",
@@ -202,9 +212,12 @@
   "kampeyn-drevnie-rusy-i-yashchery": {
     "title": "Campaign “Ancient Rus and Lizards”",
     "short_description": "A campaign about the clash of the Rus and the lizards",
-    "body_markdown": "A Fate Core campaign about the clash between the ancient Rus and the lizards.\n\n{{media:0}}",
+    "body_markdown": "A Fate Core campaign about the clash between the ancient Rus and the lizards.\n\n- **System:** Fate Core\n- **Setting:** mythological Ancient Rus, where the Rus face the lizards\n- **Genres:** adventure, epic, humor\n- **Format:** a campaign that started with an adventure played as the Rus\n\n### About the game\n\nThe idea grew out of memes about the clash between the ancient Rus and the lizards. The lizards are stronger technologically, while the Rus rely on faith, heroic strength, and magic. The story begins in a remote village of one of the Rus principalities: a band of robbers attacks the village, the elder’s daughter disappears, and then mysterious creatures appear.\n\nFor the game I prepared the lore and setting, an adventure played as the Rus, maps, illustrations of characters and places, character sheets, and rules handouts, and put together a playlist: phonk for battles, Slavic music, and “lizard” music.\n\n{{media:0}}\n\n{{media:1}}\n\n{{media:2}}\n\n{{media:3}}",
     "mediaCaptions": [
-      "Campaign “Ancient Rus and Lizards”"
+      "The game table with materials",
+      "Map of Ancient Rus",
+      "A lizard",
+      "The village elder"
     ]
   },
   "master-klass-po-fate-core-ot-aleksandra-breganova": {
@@ -215,13 +228,9 @@
   "dablshot-melkovodnoe-more": {
     "title": "Two-shot “Shallow Sea”",
     "short_description": "An adventure on a desert island",
-    "body_markdown": "The heroes end up on a desert island surrounded by a shallow sea.\n\n### Photos from the games\n\n{{media:0}}\n\n### Memes from the game\n\n{{media:1}}\n\n{{media:2}}\n\n{{media:3}}\n\n{{media:4}}",
+    "body_markdown": "The heroes end up on a desert island surrounded by a shallow sea.\n\n- **System:** Dungeon World\n- **Basis:** the adventure “The Shallow Sea” by Marshall Miller, adapted by me\n- **Format:** a two-shot, two sessions\n- **Players:** 2–3\n\n### About the game\n\nThe heroes come to on an island, remembering nothing about themselves or what happened. Nearby are the remains of a campfire, half their strength, and almost no gear. Their memory returns gradually, at key moments.\n\nI added treasures to the adventure and a location for finding the lost gear: a half-flooded cave with the remains of adventurers and a mimic chest. I also prepared art for key places and creatures, notes, and island sounds. After the games I wrote down what to improve: more freedom for the characters and more detail in describing the surroundings.\n\n### Photo from the game\n\n{{media:0}}",
     "mediaCaptions": [
-      "Photo from the games",
-      "Meme from the game No. 1",
-      "Meme from the game No. 2",
-      "Meme from the game No. 3",
-      "Meme from the game No. 4"
+      "Photo from the games"
     ]
   },
   "kniga-dzhona-trubi-anatomiya-istorii": {

@@ -661,6 +661,7 @@ h2 { font-size: clamp(24px, 4vw, 34px); }
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
   margin: 16px 0 8px;
   max-width: 46rem;
@@ -679,9 +680,20 @@ h2 { font-size: clamp(24px, 4vw, 34px); }
 }
 
 .gallery-item img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  background: #0b1018;
+}
+
+.gallery-caption {
+  display: block;
+  padding: 8px 10px 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
 }
 
 .pdf-card {
