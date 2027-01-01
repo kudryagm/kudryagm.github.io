@@ -1693,6 +1693,7 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (event.target.closest("[data-back]")) {
+    startInPageBack();
     goBack();
     return;
   }
@@ -1795,6 +1796,8 @@ window.addEventListener("hashchange", () => {
   // Back, forward, and the history commit after an iOS swipe already restored
   // a stamped entry. Running the card fade on top of that blanks the page.
   const revisit = historyRevisit();
+  const animateBack = inPageBackPending && motionOk();
+  inPageBackPending = false;
   const token = ++routeLoadToken;
   ensureRouteData().then(() => {
     if (token !== routeLoadToken) return;
@@ -1802,6 +1805,8 @@ window.addEventListener("hashchange", () => {
       stampHistory();
       fromHistory = revisit;
       render();
+      if (animateBack) playCardBackLayer();
+      else clearCardBackLayer();
     };
     if (cardMove && !revisit) runCardTransition(update);
     else {
@@ -1811,6 +1816,8 @@ window.addEventListener("hashchange", () => {
   }).catch(() => {
     if (token !== routeLoadToken) return;
     render();
+    if (animateBack) playCardBackLayer();
+    else clearCardBackLayer();
   });
 });
 window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
@@ -1906,6 +1913,67 @@ function prefetchHomeData() {
 
 let cardTransitionToken = 0;
 let activeCardTransition = null;
+let inPageBackPending = false;
+let cardBackLayer = null;
+let cardBackTimer = 0;
+
+function clearCardBackLayer() {
+  if (cardBackTimer) {
+    window.clearTimeout(cardBackTimer);
+    cardBackTimer = 0;
+  }
+  if (cardBackLayer) {
+    cardBackLayer.remove();
+    cardBackLayer = null;
+  }
+  inPageBackPending = false;
+  document.documentElement.classList.remove("card-back-active");
+}
+
+function startInPageBack() {
+  clearCardBackLayer();
+  if (!motionOk() || !currentHash().startsWith("#/project/")) return;
+  const layer = document.createElement("div");
+  layer.className = "card-back-layer";
+  layer.setAttribute("aria-hidden", "true");
+  const shift = document.createElement("div");
+  shift.className = "card-back-shift";
+  const header = document.querySelector(".hdr");
+  const spacer = document.createElement("div");
+  spacer.className = "card-back-spacer";
+  spacer.style.height = `${header ? header.getBoundingClientRect().height : 68}px`;
+  const mainClone = main.cloneNode(true);
+  mainClone.removeAttribute("id");
+  mainClone.removeAttribute("tabindex");
+  mainClone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  shift.append(spacer, mainClone);
+  const footer = document.querySelector(".ftr");
+  if (footer) {
+    const footerClone = footer.cloneNode(true);
+    footerClone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+    shift.append(footerClone);
+  }
+  shift.style.transform = `translateY(${-window.scrollY}px)`;
+  layer.append(shift);
+  document.body.append(layer);
+  cardBackLayer = layer;
+  inPageBackPending = true;
+  document.documentElement.classList.add("card-back-active");
+}
+
+function playCardBackLayer() {
+  const layer = cardBackLayer;
+  if (!layer) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (cardBackLayer !== layer) return;
+      layer.classList.add("is-out");
+      cardBackTimer = window.setTimeout(() => {
+        if (cardBackLayer === layer) clearCardBackLayer();
+      }, 320);
+    });
+  });
+}
 
 function cardMotionTargets() {
   const footer = document.querySelector(".ftr");

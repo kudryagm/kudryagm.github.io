@@ -1074,6 +1074,31 @@ html.card-vt::view-transition-new(site-header) {
   animation: card-page-in 0.2s ease-out both;
 }
 
+/* In-page Back only: the list is already painted underneath, and the card
+   slides away on top of it. The header stays put. */
+html.card-back-active,
+html.card-back-active body {
+  overflow-x: visible;
+}
+
+.card-back-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 12% -10%, rgba(10, 99, 184, 0.22), transparent 60%),
+    radial-gradient(700px 380px at 100% 0%, rgba(16, 185, 110, 0.1), transparent 55%);
+}
+
+.card-back-layer.is-out {
+  transform: translateX(36%);
+  opacity: 0;
+  transition: transform 0.28s ease-out, opacity 0.28s ease-out;
+}
+
 /* anim: filterAnim */
 html.anim-filter .card.filter-out {
   opacity: 0;
@@ -1227,10 +1252,13 @@ html.anim-micro .prose a:focus-visible::after {
   #main.card-enter,
   #main.card-leave,
   .ftr.card-enter,
-  .ftr.card-leave {
+  .ftr.card-leave,
+  .card-back-layer,
+  .card-back-layer.is-out {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+    transition: none !important;
   }
   ::view-transition-old(root),
   ::view-transition-new(root),
